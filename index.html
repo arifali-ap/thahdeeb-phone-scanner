@@ -392,7 +392,17 @@
     <h3>Scan Student QR Code</h3>
 
     <div id="reader"></div>
-
+    <div id="scannedTokenBox" style="
+      display:none;
+      margin:15px 0;
+      padding:12px;
+      background:#eff6ff;
+      border-radius:8px;
+      word-break:break-all;
+    ">
+      <strong>Scanned QR Token:</strong>
+      <p id="scannedToken"></p>
+    </div>
     <button class="primary" onclick="startScanner()">
       Start Camera Scanner
     </button>
@@ -580,9 +590,14 @@ function startScanner() {
         decodedText => {
 
           stopScanner();
-
-          lookupStudent(decodedText);
-
+        
+          document.getElementById("scannedTokenBox").style.display = "block";
+        
+          document.getElementById("scannedToken").textContent =
+            decodedText;
+        
+          showMessage("QR code scanned successfully.");
+        
         },
         () => {}
       ).then(() => {
