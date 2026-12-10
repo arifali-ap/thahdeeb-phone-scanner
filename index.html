@@ -566,10 +566,13 @@ function startScanner() {
       }
 
       // Use the first available laptop camera.
-      const cameraId = cameras[0].id;
+     // Prefer the rear camera on mobile phones.
+      const cameraId = cameras.find(camera =>
+        /back|rear|environment/i.test(camera.label)
+      )?.id || cameras[cameras.length - 1].id;
 
       scanner.start(
-        cameraId,
+        { facingMode: "environment" },
         {
           fps: 10,
           qrbox: { width: 240, height: 240 }
