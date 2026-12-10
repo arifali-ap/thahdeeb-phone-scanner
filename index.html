@@ -539,7 +539,8 @@
 let scanner = null;
 let currentStudent = null;
 let scannerRunning = false;
-
+const APPS_SCRIPT_URL =
+  "https://script.google.com/macros/s/AKfycbydwfq0Sg8bJORIIK6eGlQfNleswg1RAclfHsTFkLigGKoOVui0_Zonubyukk_-0mDt/exec";
 
 function getPin() {
   return document.getElementById("staffPin").value.trim();
@@ -587,18 +588,18 @@ function startScanner() {
           fps: 10,
           qrbox: { width: 240, height: 240 }
         },
-        decodedText => {
+      decodedText => {
 
-          stopScanner();
-        
-          document.getElementById("scannedTokenBox").style.display = "block";
-        
-          document.getElementById("scannedToken").textContent =
-            decodedText;
-        
-          showMessage("QR code scanned successfully.");
-        
-        },
+        stopScanner();
+      
+        document.getElementById("scannedTokenBox").style.display = "block";
+      
+        document.getElementById("scannedToken").textContent =
+          decodedText;
+      
+        sendTokenToQueue(decodedText);
+
+      },
         () => {}
       ).then(() => {
 
@@ -1112,7 +1113,44 @@ function refitBadgeText(student) {
   });
 
 }
+function sendTokenToQueue(token) {
 
+  const pin = document
+    .getElementById("staffPin")
+    .value
+    .trim();
+
+  if (!pin) {
+    showMessage("Please enter Staff PIN.", true);
+    return;
+  }
+
+  showMessage("Sending scanned QR code to computer...");
+
+  fetch(APPS_SCRIPT_URL, {
+    method: "POST",
+    mode: "no-cors",
+    body: new URLSearchParams({
+      action: "submitScan",
+      token: token,
+      pin: pin
+    })
+  })
+
+  .then(() => {
+    showMessage(
+      "Scan submitted. Please check the computer."
+    );
+  })
+
+  .catch(error => {
+    showMessage(
+      "Could not send scan: " + error.message,
+      true
+    );
+  });
+
+}
 
 </script>
 
