@@ -1,1 +1,1102 @@
 
+
+<!DOCTYPE html>
+<html>
+<head>
+  <base target="_top">
+
+  <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f1f5f9;
+      margin: 0;
+      padding: 20px;
+      color: #1e293b;
+    }
+
+    .container {
+      max-width: 750px;
+      margin: auto;
+    }
+
+    .header {
+      background: #173D68;
+      color: white;
+      padding: 22px;
+      text-align: center;
+      border-radius: 12px;
+      margin-bottom: 20px;
+    }
+
+    .panel {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 8px #00000012;
+    }
+
+    input {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      margin: 8px 0 12px;
+      font-size: 16px;
+    }
+
+    button {
+      border: none;
+      padding: 12px 18px;
+      border-radius: 7px;
+      font-size: 15px;
+      cursor: pointer;
+      margin: 5px 3px 5px 0;
+    }
+
+    .primary {
+      background: #2563eb;
+      color: white;
+    }
+
+    .success {
+      background: #15803d;
+      color: white;
+    }
+
+    .secondary {
+      background: #475569;
+      color: white;
+    }
+
+    .warning {
+      background: #b45309;
+      color: white;
+    }
+
+    #reader {
+      width: 100%;
+      max-width: 420px;
+      margin: auto;
+    }
+
+    #studentDetails {
+      display: none;
+    }
+
+    .student {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .studentPhoto {
+      width: 115px;
+      height: 135px;
+      object-fit: cover;
+      border-radius: 8px;
+      background: #e2e8f0;
+    }
+
+    .status {
+      padding: 9px;
+      background: #eff6ff;
+      border-radius: 7px;
+      margin: 12px 0;
+    }
+
+    #message {
+      margin: 12px 0;
+      font-weight: bold;
+    }
+
+    /* PRINT BADGE */
+
+    #printArea {
+      display: none;
+    }
+
+    
+    
+
+    
+
+
+@media print {
+
+  @page {
+    size: A6 portrait;
+    margin: 0;
+  }
+
+  html, body {
+    width: 105mm !important;
+    height: 148mm !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+  }
+
+  body * {
+    visibility: hidden !important;
+  }
+
+  #printArea,
+  #printArea * {
+    visibility: visible !important;
+  }
+
+  #printArea {
+    display: block !important;
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: 105mm !important;
+    height: 148mm !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+  }
+
+  
+/****************************************************
+ THAHDEEB 2026 - A6 PORTRAIT BADGE
+****************************************************/
+
+.badgeCard {
+  position: absolute !important;
+  left: 0 !important;
+  top: 0 !important;
+
+  width: 105mm !important;
+  height: 148mm !important;
+
+  box-sizing: border-box !important;
+  margin: 0 !important;
+  padding: 7mm !important;
+
+  display: flex !important;
+  flex-direction: column !important;
+
+  border: 0.5mm solid #173D68 !important;
+  overflow: hidden !important;
+
+  font-family: Arial, sans-serif !important;
+}
+
+/* EVENT HEADING */
+
+.badgeHeader {
+  width: 100% !important;
+  height: 22mm !important;
+  min-height: 22mm !important;
+
+  box-sizing: border-box !important;
+  flex-shrink: 0 !important;
+
+  background: #173D68 !important;
+  color: #FFFFFF !important;
+
+  text-align: center !important;
+  padding: 6mm 3mm !important;
+
+  font-size: 25pt !important;
+  font-weight: bold !important;
+
+  -webkit-print-color-adjust: exact !important;
+  print-color-adjust: exact !important;
+}
+
+/* STUDENT CONTENT AREA */
+
+.badgeBody {
+  width: 100% !important;
+  height: 100mm !important;
+  min-height: 100mm !important;
+  flex: none !important;
+
+  box-sizing: border-box !important;
+
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+
+  justify-content: flex-start !important;
+
+  padding: 5mm 3mm !important;
+  gap: 3mm !important;
+
+  overflow: hidden !important;
+}
+
+/* STUDENT PHOTO */
+
+.badgePhoto {
+  display: block !important;
+
+  width: 48mm !important;
+  height: 55mm !important;
+
+  min-height: 55mm !important;
+  max-height: 55mm !important;
+
+  object-fit: cover !important;
+
+  border: 1mm solid #173D68 !important;
+  border-radius: 3mm !important;
+
+  flex: none !important;
+
+  margin: 0 auto !important;
+}
+
+/* STUDENT INFORMATION */
+
+.badgeInfo {
+  width: 100% !important;
+  flex: none !important;
+
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+
+  text-align: center !important;
+  overflow: hidden !important;
+}
+
+/* STUDENT NAME */
+
+.badgeName {
+  width: 100% !important;
+
+  font-size: 20pt;
+  line-height: 1.15 !important;
+  font-weight: bold !important;
+
+  color: #173D68 !important;
+
+  max-height: 22mm !important;
+
+  box-sizing: border-box !important;
+
+  white-space: normal !important;
+  overflow-wrap: anywhere !important;
+
+  text-align: center !important;
+  overflow: hidden !important;
+}
+
+/* DESIGNATION */
+
+.badgeDesignation {
+  font-size: 10pt;
+  line-height: 1.15 !important;
+  color: #333333 !important;
+  margin-top: 2mm !important;
+
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+
+  white-space: normal !important;
+  overflow-wrap: anywhere !important;
+  text-align: center !important;
+  overflow: hidden !important;
+}
+
+
+/* COMMITTEE NAME */
+
+.badgeCommittee {
+  font-size: 10pt !important;
+  font-weight: bold !important;
+  line-height: 1.15 !important;
+
+  color: #173D68 !important;
+
+  text-align: center !important;
+
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+
+  margin-top: 2mm !important;
+
+  white-space: normal !important;
+  overflow-wrap: anywhere !important;
+  word-break: normal !important;
+
+  max-height: 12mm !important;
+  overflow: hidden !important;
+}
+
+/* REGISTRATION ID */
+
+.badgeReg {
+  font-size: 13pt !important;
+  line-height: 1.2 !important;
+
+  font-weight: bold !important;
+  margin-top: 3mm !important;
+
+  color: #173D68 !important;
+}
+
+/* REMOVE QR CODE */
+
+.badgeQR {
+  display: none !important;
+}
+
+/* FOOTER */
+
+.badgeFooter {
+  text-align: center !important;
+
+  color: #173D68 !important;
+  font-size: 12pt !important;
+  font-weight: bold !important;
+
+  padding: 5mm 2mm !important;
+}
+
+}
+
+
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="header">
+    <h1>THAHDEEB 2026</h1>
+    <p>STUDENT REGISTRATION COUNTER</p>
+  </div>
+
+  <div class="panel">
+
+    <h3>Staff Verification</h3>
+
+    <label>Staff PIN</label>
+    <input
+      type="password"
+      id="staffPin"
+      placeholder="Enter authorised staff PIN"
+    >
+
+    <h3>Scan Student QR Code</h3>
+
+    <div id="reader"></div>
+
+    <button class="primary" onclick="startScanner()">
+      Start Camera Scanner
+    </button>
+
+    <button class="secondary" onclick="stopScanner()">
+      Stop Scanner
+    </button>
+
+    <hr>
+
+    
+    <hr>
+
+    <h3>Search Student by Mobile Number</h3>
+
+    <label>Student Mobile Number</label>
+
+    <input
+      type="tel"
+      id="searchPhone"
+      placeholder="Enter registered mobile number"
+    >
+
+    <button class="primary" onclick="searchByPhone()">
+      Search Students
+    </button>
+
+    <div id="searchResults" style="margin-top:15px"></div>
+
+
+    <div id="message"></div>
+
+  </div>
+
+
+  <div class="panel" id="studentDetails">
+
+    <h3>Student Information</h3>
+
+    <div class="student">
+
+      <img
+        id="photo"
+        class="studentPhoto"
+        alt="Student photo"
+        style="display:none"
+      >
+
+      <div>
+        <h2 id="studentName"></h2>
+        <p id="studentDesignation"></p>
+        <p>
+          Committee:
+          <span id="studentCommittee"></span>
+        </p>
+        <h3 id="registrationId"></h3>
+        <p id="phoneNumber"></p>
+      </div>
+
+    </div>
+
+    <div class="status" id="attendanceStatus"></div>
+    <div class="status" id="printStatus"></div>
+
+    <button
+      class="success"
+      onclick="confirmAttendance()"
+    >
+      Confirm Attendance
+    </button>
+
+    <button
+      class="primary"
+      onclick="printBadge()"
+    >
+      Print ID Card
+    </button>
+
+    <button
+      class="warning"
+      onclick="confirmPrinted()"
+    >
+      Confirm ID Printed
+    </button>
+
+  </div>
+
+</div>
+
+
+<!-- LANDSCAPE PRINT BADGE -->
+
+<div id="printArea">
+
+  <div class="badgeCard">
+
+    <div class="badgeHeader">
+      THAHDEEB 2026
+    </div>
+
+    <div class="badgeBody">
+
+      <img
+        id="badgePhoto"
+        class="badgePhoto"
+        style="display:none"
+      >
+
+      <div class="badgeInfo">
+
+        <div id="badgeName" class="badgeName"></div>
+
+        <div id="badgeDesignation" class="badgeDesignation"></div>
+
+        <div id="badgeCommittee" class="badgeCommittee"></div>
+
+        <div id="badgeReg" class="badgeReg"></div>
+
+      </div>
+
+    </div>
+
+    <div class="badgeFooter">
+      OFFICIAL PARTICIPANT IDENTITY CARD
+    </div>
+
+  </div>
+
+</div>
+
+
+<script>
+
+let scanner = null;
+let currentStudent = null;
+let scannerRunning = false;
+
+
+function getPin() {
+  return document.getElementById("staffPin").value.trim();
+}
+
+
+function showMessage(message, error = false) {
+
+  const element = document.getElementById("message");
+
+  element.textContent = message;
+
+  element.style.color = error ? "#dc2626" : "#15803d";
+}
+
+
+function startScanner() {
+
+  if (!getPin()) {
+    showMessage("Please enter your staff PIN.", true);
+    return;
+  }
+
+  if (scannerRunning) return;
+
+  scanner = new Html5Qrcode("reader");
+
+  Html5Qrcode.getCameras()
+    .then(cameras => {
+
+      if (!cameras || cameras.length === 0) {
+        showMessage("No webcam detected.", true);
+        return;
+      }
+
+      // Use the first available laptop camera.
+      const cameraId = cameras[0].id;
+
+      scanner.start(
+        cameraId,
+        {
+          fps: 10,
+          qrbox: { width: 240, height: 240 }
+        },
+        decodedText => {
+
+          stopScanner();
+
+          lookupStudent(decodedText);
+
+        },
+        () => {}
+      ).then(() => {
+
+        scannerRunning = true;
+        showMessage("Camera scanner is ready.");
+
+      }).catch(error => {
+
+        showMessage(
+          "Camera error: " + error,
+          true
+        );
+
+      });
+
+    })
+    .catch(error => {
+
+      console.error("Camera access error:", error);
+
+      showMessage(
+        "Camera access failed: " +
+        (error.name || "Error") +
+        " - " +
+        (error.message || error),
+        true
+      );
+
+    });
+}
+
+
+function stopScanner() {
+
+  if (scanner && scannerRunning) {
+
+    scanner.stop()
+      .then(() => {
+        scannerRunning = false;
+      })
+      .catch(() => {
+        scannerRunning = false;
+      });
+  }
+}
+
+
+function manualLookup() {
+
+  const token = document
+    .getElementById("manualToken")
+    .value.trim();
+
+  if (!token) {
+    showMessage("Enter a QR token.", true);
+    return;
+  }
+
+  lookupStudent(token);
+}
+
+
+function lookupStudent(token) {
+
+  if (!getPin()) {
+    showMessage("Please enter your staff PIN.", true);
+    return;
+  }
+
+  showMessage("Searching student records...");
+
+  google.script.run
+    .withSuccessHandler(student => {
+
+      currentStudent = student;
+
+      displayStudent(student);
+
+      showMessage("Student record verified successfully.");
+
+    })
+    .withFailureHandler(error => {
+
+      currentStudent = null;
+
+      document.getElementById("studentDetails").style.display = "none";
+
+      showMessage(error.message, true);
+
+    })
+    .lookupStudentByToken(token, getPin());
+}
+
+
+
+function displayStudent(student) {
+
+ document.getElementById("studentDetails").style.display = "block";
+
+document.getElementById("studentName").textContent =
+  student.name;
+
+document.getElementById("studentDesignation").textContent =
+  student.designation;
+
+// ADD THIS
+document.getElementById("studentCommittee").textContent =
+  student.committeeName || "";
+
+document.getElementById("registrationId").textContent =
+  student.registrationId;
+
+document.getElementById("phoneNumber").textContent =
+  student.phone;
+
+document.getElementById("attendanceStatus").textContent =
+  "Attendance: " + student.attendance;
+
+document.getElementById("printStatus").textContent =
+  "ID Printed: " + student.printed;
+
+  // STUDENT PHOTO ON DASHBOARD
+
+  const photo = document.getElementById("photo");
+
+  if (student.photo) {
+    photo.src = student.photo;
+    photo.style.display = "block";
+  } else {
+    photo.removeAttribute("src");
+    photo.style.display = "none";
+  }
+
+
+  // BADGE STUDENT NAME
+
+  document.getElementById("badgeName").textContent =
+    student.name || "";
+
+
+  // BADGE DESIGNATION
+
+  document.getElementById("badgeDesignation").textContent =
+    student.designation || "";
+
+  // Student committee name
+  document.getElementById("badgeCommittee").textContent =
+    student.committeeName || "";
+
+  // BADGE REGISTRATION ID
+
+  document.getElementById("badgeReg").textContent =
+    student.registrationId || "";
+
+
+  // BADGE PHOTO
+
+  const badgePhoto =
+    document.getElementById("badgePhoto");
+
+  if (student.photo) {
+    badgePhoto.src = student.photo;
+    badgePhoto.style.display = "block";
+  } else {
+    badgePhoto.removeAttribute("src");
+    badgePhoto.style.display = "none";
+  }
+
+
+  // AUTOMATICALLY ADJUST NAME AND DESIGNATION FONT SIZE
+
+  refitBadgeText(student);
+
+}
+
+
+
+function confirmAttendance() {
+
+  if (!currentStudent) return;
+
+  google.script.run
+    .withSuccessHandler(result => {
+
+      showMessage(result.message);
+
+      currentStudent.attendance = "Checked In";
+
+      document.getElementById("attendanceStatus").textContent =
+        "Attendance: Checked In";
+
+    })
+    .withFailureHandler(error => {
+      showMessage(error.message, true);
+    })
+    .confirmStudentAttendance(
+      currentStudent.row,
+      getPin()
+    );
+}
+
+
+function printBadge() {
+
+  if (!currentStudent) {
+    showMessage("Scan a student QR code first.", true);
+    return;
+  }
+
+  if (currentStudent.attendance !== "Checked In") {
+    showMessage(
+      "Please confirm attendance before printing.",
+      true
+    );
+    return;
+  }
+
+  if (currentStudent.printed === "Yes") {
+
+    if (!confirm(
+      "This ID card was already marked as printed. Print again?"
+    )) {
+      return;
+    }
+  }
+
+  window.print();
+
+}
+
+
+function confirmPrinted() {
+
+  if (!currentStudent) return;
+
+  if (!confirm(
+    "Have you successfully printed this student's ID card?"
+  )) {
+    return;
+  }
+
+  google.script.run
+    .withSuccessHandler(result => {
+
+      currentStudent.printed = "Yes";
+
+      document.getElementById("printStatus").textContent =
+        "ID Printed: Yes";
+
+      showMessage(result.message);
+
+    })
+    .withFailureHandler(error => {
+
+      showMessage(error.message, true);
+
+    })
+    .confirmIDPrinted(
+      currentStudent.row,
+      getPin()
+    );
+}
+
+
+/****************************************************
+ SEARCH STUDENT BY MOBILE NUMBER
+****************************************************/
+
+function searchByPhone() {
+
+  const phone = document
+    .getElementById("searchPhone")
+    .value.trim();
+
+  if (!phone) {
+    showMessage("Please enter a mobile number.", true);
+    return;
+  }
+
+  if (!getPin()) {
+    showMessage("Please enter your staff PIN.", true);
+    return;
+  }
+
+  const resultsDiv = document.getElementById("searchResults");
+
+  resultsDiv.innerHTML = "";
+
+  showMessage("Searching student records...");
+
+  google.script.run
+
+    .withSuccessHandler(students => {
+
+      if (!students || students.length === 0) {
+
+        resultsDiv.textContent =
+          "No students found with this mobile number.";
+
+        showMessage("No matching registrations found.", true);
+
+        return;
+      }
+
+      showMessage(
+        students.length + " registration(s) found."
+      );
+
+      const heading = document.createElement("h3");
+
+      heading.textContent =
+        "Select the correct student:";
+
+      resultsDiv.appendChild(heading);
+
+      students.forEach(student => {
+
+        const button = document.createElement("button");
+
+        button.type = "button";
+        button.className = "primary";
+        button.style.display = "block";
+        button.style.width = "100%";
+        button.style.textAlign = "left";
+        button.style.marginBottom = "10px";
+
+        button.textContent =
+          student.name +
+          " | " +
+          student.registrationId +
+          " | " +
+          student.designation;
+
+        button.onclick = function() {
+
+          loadSelectedStudent(student.row);
+
+        };
+
+        resultsDiv.appendChild(button);
+
+      });
+
+    })
+
+    .withFailureHandler(error => {
+
+      showMessage(error.message, true);
+
+    })
+
+    .searchStudentsByPhone(phone, getPin());
+
+}
+
+
+/****************************************************
+ LOAD SELECTED STUDENT
+****************************************************/
+
+function loadSelectedStudent(row) {
+
+  showMessage("Loading selected student...");
+
+  google.script.run
+
+    .withSuccessHandler(student => {
+
+      currentStudent = student;
+
+      displayStudent(student);
+
+      document.getElementById("searchResults")
+        .innerHTML = "";
+
+      showMessage(
+        "Selected student: " + student.name
+      );
+
+    })
+
+    .withFailureHandler(error => {
+
+      showMessage(error.message, true);
+
+    })
+
+    .lookupStudentByRow(row, getPin());
+
+}
+
+
+
+/****************************************************
+ AUTOMATIC FONT SIZE ADJUSTMENT
+****************************************************/
+
+function adjustBadgeFontSize(elementId, text, settings) {
+
+  const element = document.getElementById(elementId);
+
+  if (!element) return;
+
+  const length = String(text || "").trim().length;
+
+  let fontSize;
+
+  if (length <= 15) {
+    fontSize = settings.large;
+  } else if (length <= 25) {
+    fontSize = settings.medium;
+  } else if (length <= 35) {
+    fontSize = settings.small;
+  } else if (length <= 45) {
+    fontSize = settings.smaller;
+  } else {
+    fontSize = settings.minimum;
+  }
+
+  element.style.fontSize = fontSize + "pt";
+}
+
+
+
+/****************************************************
+ THAHDEEB 2026
+ AUTOMATIC BADGE TEXT SIZING
+****************************************************/
+
+function fitBadgeText(elementId, options) {
+
+  const element = document.getElementById(elementId);
+
+  if (!element) return;
+
+  const maxFont = options.maxFont;
+  const minFont = options.minFont;
+
+  // Reset to maximum font size.
+  element.style.fontSize = maxFont + "pt";
+
+  let currentFont = maxFont;
+
+  // Reduce font until text fits its fixed area.
+  while (
+    currentFont > minFont &&
+    (
+      element.scrollHeight > element.clientHeight + 1 ||
+      element.scrollWidth > element.clientWidth + 1
+    )
+  ) {
+
+    currentFont -= 0.5;
+
+    element.style.fontSize = currentFont + "pt";
+  }
+
+}
+
+
+/****************************************************
+ DISPLAY STUDENT NAME AND DESIGNATION
+****************************************************/
+
+function updateBadgeText(student) {
+
+  const name = student.name || "";
+  const designation = student.designation || "";
+
+  const nameElement =
+    document.getElementById("badgeName");
+
+  const designationElement =
+    document.getElementById("badgeDesignation");
+
+  // Set student name.
+  nameElement.textContent = name;
+
+  // Set designation.
+  designationElement.textContent = designation;
+
+  // Automatically fit name.
+  fitBadgeText("badgeName", {
+    maxFont: 20,
+    minFont: 8
+  });
+
+  // Automatically fit designation.
+  fitBadgeText("badgeDesignation", {
+    maxFont: 10,
+    minFont: 5
+  });
+
+}
+
+
+/****************************************************
+ REFIT AFTER FONTS AND LAYOUT ARE READY
+****************************************************/
+
+function refitBadgeText(student) {
+
+  requestAnimationFrame(() => {
+
+    requestAnimationFrame(() => {
+
+      updateBadgeText(student);
+
+    });
+
+  });
+
+}
+
+
+</script>
+
+</body>
+</html>
